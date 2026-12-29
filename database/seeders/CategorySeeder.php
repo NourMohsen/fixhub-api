@@ -24,7 +24,6 @@ class CategorySeeder extends Seeder
         ]);
         Category::updateOrCreate([
             'name' => 'Plumbing',
-            'is_active' => false,
         ]);
     }
 }
