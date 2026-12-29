@@ -20,10 +20,11 @@ class CategorySeeder extends Seeder
             'name' => 'Carpentry'
         ]);
         Category::firstOrCreate([
-            'name' => 'Painting'
+            'name' => 'Air Conditioning'
         ]);
-        Category::updateOrCreate([
-            'name' => 'Plumbing',
-        ]);
+        Category::firstOrCreate(
+            ['name' => 'Plumbing'],
+            ['is_active' => false]
+        );
     }
 }
