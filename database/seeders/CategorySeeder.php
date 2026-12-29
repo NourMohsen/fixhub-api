@@ -14,7 +14,7 @@ class CategorySeeder extends Seeder
     public function run(): void
     {
         Category::firstOrCreate([
-            'name' => 'Electronics'
+            'name' => 'Electrical'
         ]);
         Category::firstOrCreate([
             'name' => 'Carpentry'
@@ -22,7 +22,7 @@ class CategorySeeder extends Seeder
         Category::firstOrCreate([
             'name' => 'Painting'
         ]);
-        Category::firstOrCreate([
+        Category::updateOrCreate([
             'name' => 'Plumbing',
             'is_active' => false,
         ]);
