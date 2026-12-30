@@ -20,10 +20,12 @@ class CategoryController extends Controller
      */
     public function show(Category $category)
     {
-        return $category->is_active ?
-        CategoryResource::make($category) :
-         response()->json([
-             'message' => 'Category is not found',
-         ], 404);
+        if ($category->is_active) {
+            return CategoryResource::make($category);
+        }
+
+        return response()->json([
+            'message' => 'Category is not found',
+        ], 404);
     }
 }
