@@ -6,6 +6,7 @@ use App\Http\Resources\ServiceResource;
 use App\Models\Service;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class ServiceController extends Controller
 {
@@ -31,7 +32,12 @@ class ServiceController extends Controller
     public function store(Request $request): JsonResponse
     {
         $validated = $request->validate([
-            'name' => ['required', 'string', 'max:255', 'unique:service,name'],
+            'name' => [
+                'required',
+                'string',
+                'max:255',
+                Rule::unique('services', 'name')->where('category_id', $request->integer('category_id')),
+            ],
             'category_id' => ['required', 'integer', 'exists:categories,id'],
             'description' => ['nullable', 'string'],
             'image' => ['nullable', 'string', 'max:255'],

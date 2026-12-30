@@ -11,13 +11,14 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('service', function (Blueprint $table) {
+        Schema::create('services', function (Blueprint $table) {
             $table->id();
-            $table->string('name')->constrained('categories')->unique();
+            $table->string('name');
             $table->text('description')->nullable();
             $table->string('image')->nullable();
             $table->foreignId('category_id')->constrained('categories')->onDelete('restrict');
             $table->boolean('is_active')->default(true);
+            $table->unique(['name', 'category_id']);
             $table->timestamps();
         });
     }
@@ -27,6 +28,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('service');
+        Schema::dropIfExists('services');
     }
 };

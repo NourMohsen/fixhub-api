@@ -7,8 +7,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Service extends Model
 {
-    protected $table = 'service';
-
     protected $fillable = ['name', 'category_id', 'description', 'image'];
 
     protected $casts = [

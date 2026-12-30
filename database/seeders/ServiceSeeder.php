@@ -24,10 +24,8 @@ class ServiceSeeder extends Seeder
             $category = Category::where('name', $categoryName)->firstOrFail();
 
             foreach ($names as $name) {
-                Service::updateOrCreate(
-                    ['name' => $name],
-                    ['category_id' => $category->id],
-                    ['is_active' => $category->is_active]
+                Service::firstOrCreate(
+                    ['name' => $name, 'category_id' => $category->id],
                 );
             }
         }
