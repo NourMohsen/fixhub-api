@@ -17,6 +17,6 @@ Route::get('/test', function () {
 
 Route::prefix('v1')->group(function () {
     Route::apiResource('categories', CategoryController::class)->only(['index', 'show']);
-    Route::apiResource('services', ServiceController::class);
+   // Route::apiResource('services', ServiceController::class);
 
 });

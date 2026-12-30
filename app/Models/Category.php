@@ -13,7 +13,7 @@ class Category extends Model
         'is_active' => 'boolean',
     ];
 
-    public function Service(): HasMany
+    public function Services(): HasMany
     {
         return $this->hasMany(Service::class);
     }
