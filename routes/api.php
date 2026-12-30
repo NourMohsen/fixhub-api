@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\CategoryController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -12,3 +13,5 @@ Route::get('/test', function () {
         'message' => 'FixHub API is working',
     ]);
 });
+
+Route::apiResource('categories', CategoryController::class);
