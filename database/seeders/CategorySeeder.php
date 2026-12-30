@@ -3,7 +3,6 @@
 namespace Database\Seeders;
 
 use App\Models\Category;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class CategorySeeder extends Seeder
@@ -14,13 +13,13 @@ class CategorySeeder extends Seeder
     public function run(): void
     {
         Category::firstOrCreate([
-            'name' => 'Electrical'
+            'name' => 'Electrical',
         ]);
         Category::firstOrCreate([
-            'name' => 'Carpentry'
+            'name' => 'Carpentry',
         ]);
         Category::firstOrCreate([
-            'name' => 'Air Conditioning'
+            'name' => 'Air Conditioning',
         ]);
         Category::firstOrCreate(
             ['name' => 'Plumbing'],

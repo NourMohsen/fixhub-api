@@ -2,9 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Resources\CategoryResourse;
+use App\Http\Resources\CategoryResource;
 use App\Models\Category;
-use Illuminate\Http\Request;
 
 class CategoryController extends Controller
 {
@@ -13,23 +12,7 @@ class CategoryController extends Controller
      */
     public function index()
     {
-        return CategoryResourse::collection(Category::where('is_active', true)->get());
-    }
-
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
-    {
-        //
+        return CategoryResource::collection(Category::where('is_active', true)->orderBy('name', 'asc')->get());
     }
 
     /**
@@ -37,18 +20,10 @@ class CategoryController extends Controller
      */
     public function show(Category $category)
     {
-        return $category->is_active ? 
-        CategoryResourse::make($category) :
+        return $category->is_active ?
+        CategoryResource::make($category) :
          response()->json([
-         'message' => 'Category is not active',
-        ], 404);                
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(Category $category)
-    {
-        //
+             'message' => 'Category is not found',
+         ], 404);
     }
 }

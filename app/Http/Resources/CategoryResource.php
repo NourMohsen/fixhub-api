@@ -5,7 +5,7 @@ namespace App\Http\Resources;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
-class CategoryResourse extends JsonResource
+class CategoryResource extends JsonResource
 {
     /**
      * Transform the resource into an array.
@@ -18,15 +18,6 @@ class CategoryResourse extends JsonResource
             'id' => $this->id,
             'name' => $this->name,
             'image' => $this->image,
-        ];    
-        }
-
-    // public function with($request)
-    // {
-    //     return [
-    //         'status' => 'success',
-    //         'message' => 'Category retrieved successfully',
-    //         'data' => $this->resource,
-    //     ];
-    // }
+        ];
+    }
 }

@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class Category extends Model
 {
     protected $fillable = ['name', 'image'];
+
     protected $casts = [
         'is_active' => 'boolean',
     ];
